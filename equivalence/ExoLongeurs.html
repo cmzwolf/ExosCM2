@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!--
+  Conversions de longueurs — CM2
+  Copyright (C) 2026  <VOTRE NOM>
+
+  Ce programme est un logiciel libre : vous pouvez le redistribuer et/ou le
+  modifier selon les termes de la Licence publique générale GNU publiée par
+  la Free Software Foundation, soit la version 3 de cette licence, soit
+  (à votre choix) toute version ultérieure.
+
+  Ce programme est distribué dans l'espoir qu'il sera utile, mais SANS AUCUNE
+  GARANTIE ; sans même la garantie implicite de QUALITÉ MARCHANDE ou
+  d'ADÉQUATION À UN USAGE PARTICULIER. Voyez la Licence publique générale GNU
+  pour plus de détails.
+
+  Vous devriez avoir reçu une copie de la Licence publique générale GNU avec ce
+  programme. Si ce n'est pas le cas, voyez <https://www.gnu.org/licenses/>.
+
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices — Conversion des longueurs (CM2)</title>
+<meta name="claude:search" content="Entraînement interactif aux conversions de longueurs pour le CM2. Les exercices sont tirés au hasard : convertir une mesure, trouver l'unité manquante, comparer deux mesures avec inférieur supérieur ou égal, ranger des mesures dans l'ordre croissant ou décroissant, écrire une mesure composée sous forme de nombre à virgule, et repérer le chiffre d'une unité donnée, et regrouper par deux les mesures égales. Chaque réponse est corrigée aussitôt avec une explication en colonnes et le rappel du tableau km hm dam m dm cm mm.">
+<style>
+:root{
+  --bg:#FFFDF8; --ink:#1C1917; --muted:#57534E; --faint:#8A8378;
+  --line:#E7E5E4; --teal:#0F766E; --tealbg:#D9F0EC;
+  --clay:#B4460F; --claybg:#FBE3D5; --indigo:#4338CA; --indigobg:#E2E3FB;
+  --ok:#15803D; --okbg:#DCFCE7; --no:#B91C1C; --nobg:#FEE2E2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+header.top h1{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.1;letter-spacing:-.5px}
+header.top .sub{margin:5px 0 0;font-size:11px;font-weight:700;letter-spacing:1.6px;
+  text-transform:uppercase;color:var(--faint)}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.pillscore{border-radius:10px;padding:6px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.s1{background:var(--ink);color:var(--bg)}
+.s2{background:var(--claybg);color:var(--clay)}
+</style>
+<header class="top">
+  <div>
+    <h1>Je m'entraîne aux conversions</h1>
+    <p class="sub">Longueurs · du mm au km · CM2</p>
+  </div>
+  <div class="scores">
+    <span class="pillscore s1" id="score">0 / 0</span>
+    <span class="pillscore s2" id="streak">série : 0</span>
+  </div>
+</header>
+
+<style>
+.modes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.mode{border:2px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+</style>
+<nav class="modes" id="modes" aria-label="Type d'exercice"></nav>
+
+<style>
+.card{border:2px solid var(--line);border-radius:16px;background:#fff;padding:18px 18px 20px}
+.kind{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.q{font-size:clamp(19px,4.4vw,25px);font-weight:700;line-height:1.45;margin:0 0 16px}
+.q .hole{display:inline-block;min-width:74px;border-bottom:3px solid var(--clay);text-align:center;color:var(--clay)}
+.ans{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+input.num{font:inherit;font-size:21px;font-weight:700;width:190px;max-width:100%;
+  padding:9px 12px;border:2px solid #CFC9C2;border-radius:10px;background:#fff;color:var(--ink)}
+input.num:focus{outline:3px solid #CBD5E1;border-color:var(--ink)}
+.unitsuffix{font-size:21px;font-weight:700;color:var(--clay)}
+.opt{border:2px solid #CFC9C2;background:#fff;border-radius:10px;padding:9px 14px;
+  font-size:17px;font-weight:700;color:var(--ink);cursor:pointer;min-width:56px;min-height:46px}
+.opt[aria-pressed="true"]{background:var(--claybg);border-color:var(--clay);color:var(--clay)}
+.opt.digit{min-width:46px;font-size:22px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.opt.flat{border:none;background:none;padding:9px 2px;min-width:26px;cursor:default}
+.chip{position:relative}
+.chip .ord{position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:999px;
+  background:var(--clay);color:#fff;font-size:12px;font-weight:800;display:flex;
+  align-items:center;justify-content:center}
+.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.btn{border:none;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.ghost{background:#fff;border:2px solid #CFC9C2;color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:13px 15px;font-size:15px;line-height:1.55;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:#14532D}
+.fb.no{background:var(--nobg);color:#7F1D1D}
+.fb b{font-weight:800}
+.fb .verdict{display:block;font-weight:800;margin-bottom:5px}
+.fb .step{display:block;margin-top:4px}
+</style>
+<section class="card">
+  <div class="kind" id="kind">—</div>
+  <p class="q" id="question">Chargement…</p>
+  <div class="ans" id="answer"></div>
+  <div class="actions">
+    <button class="btn main" id="check">Vérifier</button>
+    <button class="btn ghost" id="next">Exercice suivant</button>
+    <button class="btn ghost" id="reset" title="Remettre le score à zéro">Remettre à zéro</button>
+  </div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+</section>
+
+<style>
+details.help{margin-top:18px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px 16px}
+details.help summary{cursor:pointer;font-weight:700;font-size:15px}
+.tbl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.tbl div{border-radius:8px;padding:7px 2px;text-align:center;border:2px solid}
+.tbl .big{font-size:clamp(14px,3.6vw,20px);font-weight:800;line-height:1.1}
+.tbl .nm{font-size:8px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;margin-top:3px}
+.g1{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+.g2{background:var(--claybg);border-color:var(--clay);color:var(--clay)}
+.g3{background:var(--indigobg);border-color:var(--indigo);color:var(--indigo)}
+.hint{margin:11px 0 2px;font-size:14px;color:var(--muted)}
+</style>
+<details class="help">
+  <summary>Aide : le tableau de conversion</summary>
+  <div class="tbl">
+    <div class="g1"><div class="big">km</div><div class="nm">kilomètre</div></div>
+    <div class="g1"><div class="big">hm</div><div class="nm">hectomètre</div></div>
+    <div class="g1"><div class="big">dam</div><div class="nm">décamètre</div></div>
+    <div class="g2"><div class="big">m</div><div class="nm">mètre</div></div>
+    <div class="g3"><div class="big">dm</div><div class="nm">décimètre</div></div>
+    <div class="g3"><div class="big">cm</div><div class="nm">centimètre</div></div>
+    <div class="g3"><div class="big">mm</div><div class="nm">millimètre</div></div>
+  </div>
+  <p class="hint">Vers la <b>droite</b> : × 10 à chaque colonne, le nombre grandit. Vers la <b>gauche</b> : ÷ 10 à chaque colonne, le nombre rétrécit.</p>
+  <p class="hint">Un seul chiffre par colonne. On complète avec des zéros jusqu'à la colonne demandée, puis on place la virgule juste après.</p>
+</details>
+
+</div>
+
+<script>
+"use strict";
+const U=[{n:"km",e:6,l:"kilomètre"},{n:"hm",e:5,l:"hectomètre"},{n:"dam",e:4,l:"décamètre"},
+         {n:"m",e:3,l:"mètre"},{n:"dm",e:2,l:"décimètre"},{n:"cm",e:1,l:"centimètre"},{n:"mm",e:0,l:"millimètre"}];
+const byE=e=>U.find(u=>u.e===e);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const NB="\u00A0";
+
+function grp(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,NB);}
+function val(mm,e,group){
+  let s=String(mm),ip,dp;
+  if(e===0){ip=s;dp="";}
+  else if(s.length>e){ip=s.slice(0,s.length-e);dp=s.slice(s.length-e);}
+  else{ip="0";dp=s.padStart(e,"0");}
+  dp=dp.replace(/0+$/,"");
+  const I=group===false?ip:grp(ip);
+  return dp?I+","+dp:I;
+}
+function decs(mm,e){const v=val(mm,e,false);const i=v.indexOf(",");return i<0?0:v.length-i-1;}
+function ints(mm,e){const v=val(mm,e,false);const i=v.indexOf(",");return (i<0?v.length:i);}
+function norm(s){
+  s=(s||"").replace(/[\s\u00A0\u202F]/g,"").replace(/\./g,",");
+  if(s===""||s===","||!/^\d*(,\d*)?$/.test(s))return null;
+  let p=s.split(","),i=p[0],d=p[1]||"";
+  i=i.replace(/^0+(?=\d)/,"");if(i==="")i="0";
+  d=d.replace(/0+$/,"");
+  return d?i+","+d:i;
+}
+function fit(mm,e){return mm>0&&decs(mm,e)<=3&&ints(mm,e)<=6;}
+function cols(es,et){
+  const k=es-et;
+  if(k===0)return null;
+  const a=Math.abs(k);
+  return {k:k,n:a,f:grp(String(Math.pow(10,a))),
+          dir:k>0?"vers la droite":"vers la gauche",
+          op:k>0?"×":"÷",
+          eff:k>0?"le nombre grandit":"le nombre rétrécit"};
+}
+function why(mmv,si,ti){
+  const c=cols(U[si].e,U[ti].e);
+  return "<span class='step'>De <b>"+U[si].n+"</b> à <b>"+U[ti].n+"</b> : "+c.n+" colonne"+(c.n>1?"s":"")+
+    " "+c.dir+", donc "+c.op+NB+c.f+" ("+c.eff+").</span>"+
+    "<span class='step'>"+val(mmv,U[si].e)+" "+c.op+NB+c.f+" = <b>"+val(mmv,U[ti].e)+"</b> "+U[ti].n+".</span>";
+}
+
+/* ---------- générateurs ---------- */
+function gConv(){
+  for(let t=0;t<400;t++){
+    const si=ri(0,6);let ti=ri(0,6);
+    if(si===ti)continue;
+    if(Math.abs(U[si].e-U[ti].e)>3)continue;
+    const es=U[si].e,dec=ri(0,Math.min(2,es)),nd=ri(1,3);
+    const mant=ri(nd===1?1:Math.pow(10,nd-1),Math.pow(10,nd)-1);
+    const mm=mant*Math.pow(10,es-dec);
+    if(mm<Math.pow(10,es))continue;
+    if(!fit(mm,es)||!fit(mm,U[ti].e))continue;
+    return {kind:"conv",label:"Convertis",si:si,ti:ti,mm:mm,
+      q:val(mm,es)+" "+U[si].n+" = <span class='hole'>?</span> "+U[ti].n,
+      sol:val(mm,U[ti].e,false),ui:{type:"num",suffix:U[ti].n}};
+  }
+}
+function gUnit(){
+  for(let t=0;t<400;t++){
+    const e=gConv();if(!e)continue;
+    return {kind:"unit",label:"Trouve l'unité",si:e.si,ti:e.ti,mm:e.mm,
+      q:val(e.mm,U[e.si].e)+" "+U[e.si].n+" = "+val(e.mm,U[e.ti].e)+" <span class='hole'>?</span>",
+      sol:U[e.ti].n,ui:{type:"opts",opts:U.map(u=>u.n)}};
+  }
+}
+function composite(){
+  for(let t=0;t<200;t++){
+    let ai,bi;
+    if(Math.random()<.25){ai=0;bi=3;}
+    else{ai=ri(0,5);bi=ri(ai+1,Math.min(6,ai+2));}
+    const g=U[ai].e-U[bi].e;
+    const a=ri(1,9),b=ri(1,Math.pow(10,g)-1);
+    const mm=a*Math.pow(10,U[ai].e)+b*Math.pow(10,U[bi].e);
+    return {mm:mm,txt:a+" "+U[ai].n+" "+b+" "+U[bi].n,ai:ai,bi:bi,a:a,b:b,g:g};
+  }
+}
+function gComp(){
+  for(let t=0;t<400;t++){
+    const useC=Math.random()<.5;
+    let A,ae;
+    if(useC){const c=composite();if(!c)continue;A={mm:c.mm,txt:c.txt};ae=U[c.ai].e;}
+    else{const e=gConv();if(!e)continue;A={mm:e.mm,txt:val(e.mm,U[e.si].e)+" "+U[e.si].n};ae=U[e.si].e;}
+    let bi=ri(0,6);if(U[bi].e===ae)continue;
+    const rel=pick(["<",">","=","=",">","<"]);
+    let bmm=A.mm;
+    if(rel!=="="){
+      const step=Math.pow(10,ri(Math.max(0,U[bi].e-1),U[bi].e+1));
+      bmm=rel==="<"?A.mm+step:A.mm-step;
+    }
+    if(bmm<=0)continue;
+    if(!fit(bmm,U[bi].e))continue;
+    const real=A.mm<bmm?"<":A.mm>bmm?">":"=";
+    return {kind:"comp",label:"Compare",mm:A.mm,bmm:bmm,bi:bi,ae:ae,
+      q:A.txt+" <span class='hole'>?</span> "+val(bmm,U[bi].e)+" "+U[bi].n,
+      sol:real,ui:{type:"opts",opts:["<",">","="]},atxt:A.txt};
+  }
+}
+function gVirg(){
+  for(let t=0;t<400;t++){
+    const c=composite();if(!c)continue;
+    if(!fit(c.mm,U[c.ai].e))continue;
+    if(decs(c.mm,U[c.ai].e)===0)continue;
+    return {kind:"virg",label:"Écris sous forme d'un nombre à virgule",mm:c.mm,ai:c.ai,c:c,
+      q:c.txt+" = <span class='hole'>?</span> "+U[c.ai].n,
+      sol:val(c.mm,U[c.ai].e,false),ui:{type:"num",suffix:U[c.ai].n}};
+  }
+}
+function gRang(){
+  for(let t=0;t<400;t++){
+    const mag=ri(2,5),base=Math.pow(10,mag);
+    const set=[],seen={};
+    for(let i=0;i<30&&set.length<4;i++){
+      const v=ri(11,99)*(base/10);
+      if(seen[v])continue;seen[v]=1;
+      const allow=U.filter(u=>fit(v,u.e)&&decs(v,u.e)<=2&&v>=Math.pow(10,u.e));
+      if(!allow.length)continue;
+      const u=pick(allow);
+      set.push({mm:v,u:u,txt:val(v,u.e)+" "+u.n});
+    }
+    if(set.length<4)continue;
+    const up=Math.random()<.5;
+    const sorted=set.slice().sort((a,b)=>up?a.mm-b.mm:b.mm-a.mm);
+    return {kind:"rang",label:up?"Range dans l'ordre croissant":"Range dans l'ordre décroissant",
+      up:up,set:set,sorted:sorted,
+      q:"Clique les mesures dans l'ordre "+(up?"<b>croissant</b>":"<b>décroissant</b>")+" (de "+
+        (up?"la plus petite à la plus grande":"la plus grande à la plus petite")+").",
+      sol:sorted.map(s=>s.txt).join(" < "),ui:{type:"order"}};
+  }
+}
+function gChif(){
+  for(let t=0;t<400;t++){
+    const du=pick(U),D=ri(0,Math.min(3,du.e)),L=ri(1,3);
+    if(L+D<2)continue;
+    let ds="";for(let i=0;i<L+D;i++)ds+= i===0?String(ri(1,9)):String(ri(0,9));
+    if(D>0&&ds[ds.length-1]==="0")continue;
+    const mm=parseInt(ds,10)*Math.pow(10,du.e-D);
+    const lo=du.e-D,hi=du.e+L-1;
+    let te=3;
+    if(te<lo||te>hi||Math.random()<.3){te=ri(lo,hi);}
+    if(te<lo||te>hi)continue;
+    const tu=byE(te);if(!tu)continue;
+    const digits=[];
+    for(let i=0;i<L;i++)digits.push({d:ds[i],e:du.e+L-1-i});
+    const out=[];
+    for(let i=0;i<L;i++){out.push(digits[i]);}
+    const dec=[];
+    for(let j=0;j<D;j++)dec.push({d:ds[L+j],e:du.e-1-j});
+    return {kind:"chif",label:"Trouve le chiffre",mm:mm,du:du,tu:tu,te:te,
+      q:"Dans <b>"+val(mm,du.e)+" "+du.n+"</b>, quel chiffre représente les <b>"+tu.l+"s</b> ?",
+      sol:(out.concat(dec).find(function(x){return x.e===te;})||{}).d,
+      ui:{type:"digits",intp:out,decp:dec}};
+  }
+}
+function gPair(){
+  for(let t=0;t<400;t++){
+    const mag=ri(2,5),base=Math.pow(10,mag);
+    const vals=[],seen={};
+    for(let i=0;i<60&&vals.length<3;i++){
+      const v=ri(11,99)*(base/10);
+      if(seen[v])continue;
+      const allow=U.filter(u=>fit(v,u.e)&&decs(v,u.e)<=2&&v>=Math.pow(10,u.e));
+      if(allow.length<2)continue;
+      seen[v]=1;
+      const a=pick(allow);let b=pick(allow),g=0;
+      while(b.n===a.n&&g<30){b=pick(allow);g++;}
+      if(b.n===a.n)continue;
+      vals.push({mm:v,u1:a,u2:b});
+    }
+    if(vals.length<3)continue;
+    const items=[];
+    vals.forEach(function(v,k){
+      items.push({mm:v.mm,txt:val(v.mm,v.u1.e)+" "+v.u1.n,g:k});
+      items.push({mm:v.mm,txt:val(v.mm,v.u2.e)+" "+v.u2.n,g:k});
+    });
+    for(let i=items.length-1;i>0;i--){const j=ri(0,i),tmp=items[i];items[i]=items[j];items[j]=tmp;}
+    return {kind:"pair",label:"Regroupe par 2 les mesures identiques",items:items,
+      q:"Clique deux mesures pour les associer. Retrouve les <b>3 paires</b> de mesures \u00e9gales.",
+      ui:{type:"pairs"}};
+  }
+}
+const GENS={conv:gConv,unit:gUnit,comp:gComp,virg:gVirg,rang:gRang,chif:gChif,pair:gPair};
+const MODES=[["mix","Mélange"],["conv","Convertir"],["unit","Unité manquante"],
+             ["comp","Comparer"],["rang","Ranger"],["virg","Nombre à virgule"],["chif","Chiffre d'une unité"],["pair","Paires identiques"]];
+
+/* ---------- état + rendu ---------- */
+let S={mode:"mix",good:0,tot:0,streak:0};
+let ex=null,sel=null,order=[],pairs=[],pend=null,done=false,touched=false;
+const PC=["#B4460F","#0F766E","#4338CA"];
+document.addEventListener("pointerdown",function(){touched=true;},true);
+document.addEventListener("keydown",function(){touched=true;},true);
+
+const $=i=>document.getElementById(i);
+
+function renderModes(){
+  const n=$("modes");n.innerHTML="";
+  MODES.forEach(function(m){
+    const b=document.createElement("button");
+    b.className="mode";b.textContent=m[1];b.setAttribute("aria-pressed",S.mode===m[0]);
+    b.onclick=function(){S.mode=m[0];renderModes();newEx();save();};
+    n.appendChild(b);
+  });
+}
+function renderScore(){
+  $("score").textContent=S.good+" / "+S.tot;
+  $("streak").textContent="série : "+S.streak;
+}
+function newEx(){
+  const k=S.mode==="mix"?pick(Object.keys(GENS)):S.mode;
+  let e=null,g=0;
+  while(!e&&g<20){e=GENS[k]();g++;}
+  if(!e){e=gConv();}
+  ex=e;sel=null;order=[];pairs=[];pend=null;done=false;
+  $("kind").textContent=e.label;
+  $("question").innerHTML=e.q;
+  $("fb").className="fb";$("fb").innerHTML="";
+  $("check").disabled=false;
+  renderAnswer();
+}
+function renderAnswer(){
+  const a=$("answer");a.innerHTML="";
+  const u=ex.ui;
+  if(u.type==="num"){
+    const i=document.createElement("input");
+    i.className="num";i.id="field";i.type="text";i.inputMode="decimal";
+    i.autocomplete="off";i.placeholder="…";i.setAttribute("aria-label","Ta réponse");
+    i.onkeydown=function(ev){if(ev.key==="Enter")check();};
+    a.appendChild(i);
+    const s=document.createElement("span");s.className="unitsuffix";s.textContent=u.suffix;
+    a.appendChild(s);
+    if(touched)setTimeout(function(){try{i.focus();}catch(e){}},30);
+  }else if(u.type==="opts"){
+    u.opts.forEach(function(o){
+      const b=document.createElement("button");
+      b.className="opt";b.textContent=o;b.setAttribute("aria-pressed","false");
+      b.onclick=function(){if(done)return;sel=o;
+        Array.prototype.forEach.call(a.children,function(c){c.setAttribute("aria-pressed",c.textContent===o);});};
+      a.appendChild(b);
+    });
+  }else if(u.type==="digits"){
+    const mk=function(x){
+      const b=document.createElement("button");
+      b.className="opt digit";b.textContent=x.d;b.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-label","chiffre "+x.d);
+      b.onclick=function(){if(done)return;sel=x.e;
+        Array.prototype.forEach.call(a.children,function(c){c.setAttribute("aria-pressed",c===b);});};
+      return b;
+    };
+    u.intp.forEach(function(x){a.appendChild(mk(x));});
+    if(u.decp.length){
+      const c=document.createElement("button");c.className="opt flat";c.textContent=",";c.tabIndex=-1;c.disabled=true;
+      a.appendChild(c);
+      u.decp.forEach(function(x){a.appendChild(mk(x));});
+    }
+    const s=document.createElement("span");s.className="unitsuffix";s.textContent=ex.du.n;a.appendChild(s);
+  }else if(u.type==="pairs"){
+    ex.items.forEach(function(it,i){
+      const b=document.createElement("button");
+      b.className="opt chip";b.dataset.p=i;b.innerHTML="<span>"+it.txt+"</span>";
+      b.onclick=function(){
+        if(done)return;
+        const k=pairs.findIndex(function(q){return q.indexOf(i)>=0;});
+        if(k>=0){pairs.splice(k,1);pend=null;}
+        else if(pend===null){pend=i;}
+        else if(pend===i){pend=null;}
+        else{pairs.push([pend,i]);pend=null;}
+        paintPairs();
+      };
+      a.appendChild(b);
+    });
+    const rp=document.createElement("button");
+    rp.className="btn ghost";rp.textContent="Tout effacer";
+    rp.onclick=function(){if(done)return;pairs=[];pend=null;paintPairs();};
+    a.appendChild(rp);
+  }else if(u.type==="order"){
+    ex.set.forEach(function(it,i){
+      const b=document.createElement("button");
+      b.className="opt chip";b.dataset.i=i;b.innerHTML="<span>"+it.txt+"</span>";
+      b.onclick=function(){
+        if(done)return;
+        const p=order.indexOf(i);
+        if(p>=0)order.splice(p,1);else if(order.length<4)order.push(i);
+        paintOrder();
+      };
+      a.appendChild(b);
+    });
+    const r=document.createElement("button");
+    r.className="btn ghost";r.textContent="Effacer l'ordre";
+    r.onclick=function(){if(done)return;order=[];paintOrder();};
+    a.appendChild(r);
+  }
+}
+function paintPairs(){
+  const a=$("answer");
+  Array.prototype.forEach.call(a.children,function(c){
+    if(!c.dataset||c.dataset.p===undefined)return;
+    const i=parseInt(c.dataset.p,10);
+    const k=pairs.findIndex(function(q){return q.indexOf(i)>=0;});
+    const old=c.querySelector(".ord");if(old)old.remove();
+    c.setAttribute("aria-pressed",pend===i);
+    c.style.borderColor="";c.style.color="";
+    if(k>=0){
+      c.style.borderColor=PC[k%3];c.style.color=PC[k%3];
+      const s=document.createElement("span");s.className="ord";
+      s.style.background=PC[k%3];s.textContent="ABC".charAt(k%3);
+      c.appendChild(s);
+    }
+  });
+}
+function paintOrder(){
+  const a=$("answer");
+  Array.prototype.forEach.call(a.children,function(c){
+    if(!c.dataset||c.dataset.i===undefined)return;
+    const i=parseInt(c.dataset.i,10),p=order.indexOf(i);
+    c.setAttribute("aria-pressed",p>=0);
+    const old=c.querySelector(".ord");if(old)old.remove();
+    if(p>=0){const s=document.createElement("span");s.className="ord";s.textContent=p+1;c.appendChild(s);}
+  });
+}
+
+/* ---------- correction ---------- */
+function check(){
+  if(done||!ex)return;
+  let ok=false,given="";
+  const u=ex.ui;
+  if(u.type==="num"){
+    const raw=$("field").value,n=norm(raw);
+    if(n===null){flash("Écris un nombre (avec une virgule si besoin).");return;}
+    given=n;ok=(n===norm(ex.sol));
+  }else if(u.type==="opts"){
+    if(sel===null){flash("Choisis une réponse.");return;}
+    given=sel;ok=(sel===ex.sol);
+  }else if(u.type==="digits"){
+    if(sel===null){flash("Clique sur un chiffre.");return;}
+    const all=u.intp.concat(u.decp);
+    const g=all.find(function(x){return x.e===sel;});
+    given=g?g.d:"";ok=(sel===ex.te);
+  }else if(u.type==="pairs"){
+    if(pairs.length<3){flash("Forme les trois paires.");return;}
+    ok=pairs.every(function(q){return ex.items[q[0]].mm===ex.items[q[1]].mm;});
+  }else if(u.type==="order"){
+    if(order.length<4){flash("Clique les quatre mesures dans l'ordre.");return;}
+    ok=order.every(function(i,p){return ex.set[i].mm===ex.sorted[p].mm;});
+  }
+  done=true;$("check").disabled=true;
+  S.tot++;if(ok){S.good++;S.streak++;}else{S.streak=0;}
+  renderScore();save();
+  showFb(ok,given);
+}
+function flash(msg){
+  const f=$("fb");f.className="fb no show";f.innerHTML="<span class='verdict'>"+msg+"</span>";
+}
+function showFb(ok,given){
+  const f=$("fb");f.className="fb "+(ok?"ok":"no")+" show";
+  let h="<span class='verdict'>"+(ok?pick(["Bravo !","C'est juste !","Parfait !","Exact !"])
+                                    :pick(["Pas tout à fait.","Presque.","Raté, mais on recommence."]))+"</span>";
+  const k=ex.kind;
+  if(k==="conv"){
+    if(!ok)h+="<span class='step'>La bonne réponse est <b>"+val(ex.mm,U[ex.ti].e)+" "+U[ex.ti].n+"</b>.</span>";
+    h+=why(ex.mm,ex.si,ex.ti);
+  }else if(k==="unit"){
+    if(!ok)h+="<span class='step'>L'unité est <b>"+U[ex.ti].n+"</b>.</span>";
+    const c=cols(U[ex.si].e,U[ex.ti].e);
+    h+="<span class='step'>Le nombre passe de "+val(ex.mm,U[ex.si].e)+" à "+val(ex.mm,U[ex.ti].e)+
+       " : il est "+(c.k>0?"multiplié":"divisé")+" par "+c.f+", donc on se déplace de "+c.n+
+       " colonne"+(c.n>1?"s":"")+" "+c.dir+" à partir de "+U[ex.si].n+".</span>";
+  }else if(k==="comp"){
+    if(!ok)h+="<span class='step'>Le bon signe est <b>"+ex.sol+"</b>.</span>";
+    const e=Math.min(ex.ae,U[ex.bi].e);
+    const un=byE(e).n;
+    h+="<span class='step'>On met les deux mesures dans la même unité : "+
+       ex.atxt+" = <b>"+val(ex.mm,e)+" "+un+"</b> et "+val(ex.bmm,U[ex.bi].e)+" "+U[ex.bi].n+
+       " = <b>"+val(ex.bmm,e)+" "+un+"</b>.</span>"+
+       "<span class='step'>On compare alors les deux nombres : "+val(ex.mm,e)+" "+ex.sol+" "+val(ex.bmm,e)+".</span>";
+  }else if(k==="virg"){
+    const c=ex.c;
+    if(!ok)h+="<span class='step'>La bonne réponse est <b>"+val(ex.mm,U[ex.ai].e)+" "+U[ex.ai].n+"</b>.</span>";
+    h+="<span class='step'>"+c.a+" "+U[c.ai].n+" donne la partie entière. "+
+       c.b+" "+U[c.bi].n+" = "+val(c.b*Math.pow(10,U[c.bi].e),U[c.ai].e)+" "+U[c.ai].n+
+       " donne la partie après la virgule.</span>"+
+       "<span class='step'>On écrit les chiffres dans le tableau à partir de la colonne "+U[c.ai].n+
+       ", et la virgule se place juste après cette colonne.</span>";
+  }else if(k==="rang"){
+    if(!ok)h+="<span class='step'>Le bon ordre est <b>"+ex.sorted.map(function(s){return s.txt;}).join(ex.up?" < ":" > ")+"</b>.</span>";
+    h+="<span class='step'>Pour comparer, on convertit tout dans la même unité (ici le millimètre) :</span>"+
+       "<span class='step'>"+ex.sorted.map(function(s){return s.txt+" = "+val(s.mm,0)+" mm";}).join("  ·  ")+"</span>";
+  }else if(k==="pair"){
+    const gr={};
+    ex.items.forEach(function(it){(gr[it.g]=gr[it.g]||[]).push(it);});
+    if(!ok)h+="<span class='step'>Les bonnes paires sont :</span>";
+    Object.keys(gr).forEach(function(g){
+      const G=gr[g];
+      h+="<span class='step'><b>"+G[0].txt+"</b> et <b>"+G[1].txt+"</b> : les deux valent "+val(G[0].mm,0)+" mm.</span>";
+    });
+  }else if(k==="chif"){
+    if(!ok)h+="<span class='step'>Le bon chiffre est <b>"+ex.sol+"</b>.</span>";
+    h+="<span class='step'>On écrit "+val(ex.mm,ex.du.e)+" dans le tableau en partant de la colonne <b>"+
+       ex.du.n+"</b> (le chiffre des unités), puis on lit la colonne <b>"+ex.tu.n+"</b>.</span>"+
+       "<span class='step'>Autrement dit : "+val(ex.mm,ex.du.e)+" "+ex.du.n+" = "+val(ex.mm,ex.tu.e)+" "+ex.tu.n+
+       ", et le chiffre des "+ex.tu.l+"s est le dernier chiffre de la partie entière de ce nombre.</span>";
+  }
+  f.innerHTML=h;
+}
+
+/* ---------- état persistant ---------- */
+function save(){try{window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return S;});}catch(e){}}
+function start(d){
+  if(d&&typeof d.tot==="number"){S.mode=d.mode||"mix";S.good=d.good|0;S.tot=d.tot|0;S.streak=d.streak|0;}
+  renderModes();renderScore();newEx();
+  $("check").onclick=check;
+  $("next").onclick=function(){newEx();};
+  $("reset").onclick=function(){S.good=0;S.tot=0;S.streak=0;renderScore();save();newEx();};
+}
+try{
+  window.claude&&window.claude.hot&&window.claude.hot.snapshot(function(){return S;});
+}catch(e){}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready){window.claude.hot.ready(start);}
+else{start({});}
+</script>
+</body>
+</html>
